@@ -130,6 +130,28 @@ GHL-formulier `WD - Gesprek - Mail`, form-ID `gO63rpRMVuuC5mc2uFXc`, is ingebouw
 - Pre-Header in GHL leeg laten (zit al in de HTML).
 - Splittest: alleen op onderwerpregel, zelfde HTML voor A en B.
 
+### Een live mail wijzigen: dupliceren, niet overschrijven
+
+ActiveCampaign heeft per mail in een automation een teller. Verzendingen, opens
+en kliks tikken op dat ene record op zolang de automation loopt. Wijzig je de
+inhoud of de onderwerpregel, dan overschrijft hij de bestaande mail en loopt de
+teller door. De cijfers van voor en na de wijziging zitten daarna opgeteld in
+hetzelfde getal en zijn niet meer te scheiden. Dat is gebeurd bij mail 09, die
+op 5 november 2026 is herschreven.
+
+Daarom vanaf nu:
+
+1. Dupliceer de mail en pas de kopie aan. Hang die in de automation op de plek
+   van het origineel. De kopie begint met een schone teller, het origineel
+   houdt zijn eigen cijfers.
+2. Zet een versienummer in de naam, zodat je in de lijst ziet welke welke is.
+3. Pas de `utm_content` in de knoppen aan, bijvoorbeeld `wd-mail-09a` wordt
+   `wd-mail-09a-v2`. Zonder die stap lopen oud en nieuw ook in HighLevel en
+   Pipedrive door elkaar, en daar zit de enige meting met een datum erbij.
+
+De versiegeschiedenis in de automation bewaart wel de tekst van een eerdere
+versie, maar niet de cijfers.
+
 ### Formulier
 
 Hidden field `utm_content`, Query Key exact `utm_content`.
